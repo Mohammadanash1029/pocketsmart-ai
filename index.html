@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PocketSmart AI helps you plan a budget and explore practical recommendations.">
+  <title>PocketSmart AI | Smart Budget Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"> <span class="brand-mark">P</span> PocketSmart <span class="brand-ai">AI</span></a>
+    <span class="top-note">Spend smarter. Plan better.</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">YOUR PERSONAL BUDGET ASSISTANT</div>
+      <h1>Make every rupee <span>count.</span></h1>
+      <p>Tell us what you need and your budget. PocketSmart AI will help you make a thoughtful plan.</p>
+    </section>
+
+    <section class="workspace">
+      <form id="recommendation-form" class="form-card">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">GET STARTED</div>
+            <h2>Build your smart plan</h2>
+          </div>
+          <span class="step-pill">01 / PLAN</span>
+        </div>
+
+        <label for="budget">Your total budget (₹)</label>
+        <input id="budget" name="budget" type="number" min="1" step="1" placeholder="Example: 15000" required>
+
+        <label for="category">Choose a category</label>
+        <select id="category" name="category" required>
+          <option value="">Select a category</option>
+          <option>Electronics</option>
+          <option>Home &amp; Interiors</option>
+          <option>Food &amp; Dining</option>
+          <option>Travel</option>
+          <option>Events</option>
+          <option>Jewellery</option>
+          <option>Other</option>
+        </select>
+
+        <label for="requirements">What are you looking for?</label>
+        <textarea id="requirements" name="requirements" rows="5" maxlength="1000"
+          placeholder="Example: I need a reliable laptop for college, Python programming and basic AI/ML learning." required></textarea>
+        <div class="hint">Be specific about your needs, preferences and important features.</div>
+
+        <button id="submit-button" type="submit">Generate my smart plan <span aria-hidden="true">→</span></button>
+        <p class="privacy-note">Your information is used only to generate this recommendation in the app.</p>
+      </form>
+
+      <section class="result-card" aria-live="polite">
+        <div class="result-top">
+          <div>
+            <div class="eyebrow">YOUR ASSISTANT</div>
+            <h2>Recommendation</h2>
+          </div>
+          <span class="sparkle">✦</span>
+        </div>
+        <div id="empty-state" class="empty-state">
+          <div class="empty-icon">✧</div>
+          <h3>Your plan will appear here</h3>
+          <p>Complete the form to receive budget guidance and practical suggestions.</p>
+        </div>
+        <div id="loading" class="loading hidden">Thinking through your budget…</div>
+        <div id="result" class="result-text hidden"></div>
+        <div id="source" class="source hidden"></div>
+        <div id="error" class="error hidden"></div>
+      </section>
+    </section>
+
+    <section class="disclaimer">
+      <strong>Smart reminder</strong>
+      <p>Recommendations are guidance, not verified live product prices, availability or professional financial advice. Always compare current offers before buying.</p>
+    </section>
+  </main>
+
+  <footer>Made with care · PocketSmart AI</footer>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
